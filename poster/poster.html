@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Póster ACA 1 – Churn Telco</title>
+<style>
+@page { size: 594mm 841mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --navy:#14213D; --blue:#2E86AB; --orange:#F18F01; --plum:#A23B72; --red:#E4572E; --ink:#1d2433; --muted:#5b6577; --bg:#F4F6FA; }
+body { width:594mm; height:841mm; font-family: "Inter","Segoe UI","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:var(--bg); font-size:15.5pt; line-height:1.35; }
+header { background:linear-gradient(120deg,var(--navy) 0%,#1f3b6e 60%,var(--blue) 100%); color:#fff; padding:15mm 18mm 12mm; position:relative; }
+header .inst { font-size:14pt; letter-spacing:.06em; text-transform:uppercase; opacity:.85; }
+header h1 { font-size:46pt; line-height:1.05; margin:4mm 0 3mm; font-weight:800; }
+header h1 span { color:#FFC857; }
+header .sub { font-size:19pt; opacity:.95; }
+header .meta { margin-top:6mm; display:flex; gap:10mm; font-size:14.5pt; flex-wrap:wrap; }
+header .meta b { color:#FFC857; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:6mm; padding:8mm 18mm 0; }
+.kpi { background:#fff; border-radius:5mm; padding:5mm 6mm; box-shadow:0 1.5mm 4mm rgba(20,33,61,.08); border-top:2mm solid var(--blue); }
+.kpi .v { font-size:34pt; font-weight:800; color:var(--navy); line-height:1; }
+.kpi .l { font-size:12.5pt; color:var(--muted); margin-top:2mm; }
+.kpi.o { border-color:var(--orange);} .kpi.p { border-color:var(--plum);} .kpi.r { border-color:var(--red);}
+main { display:grid; grid-template-columns:1fr 1fr 1fr; gap:7mm; padding:7mm 18mm 0; }
+.card { background:#fff; border-radius:5mm; padding:6mm 7mm; box-shadow:0 1.5mm 4mm rgba(20,33,61,.08); margin-bottom:7mm; }
+.card h2 { font-size:20pt; color:var(--navy); margin-bottom:3mm; display:flex; align-items:center; gap:3mm; }
+.card h2 .n { background:var(--navy); color:#fff; border-radius:50%; width:10mm; height:10mm; display:inline-flex; align-items:center; justify-content:center; font-size:14pt; flex:none; }
+.card p, .card li { font-size:14pt; }
+.card ul { padding-left:6mm; } .card li { margin-bottom:1.2mm; }
+img { width:100%; border-radius:2.5mm; display:block; }
+.cap { font-size:11pt; color:var(--muted); margin-top:1.5mm; text-align:center; }
+.q { background:#FFF7E6; border-left:2mm solid var(--orange); padding:4mm 5mm; border-radius:2mm; font-style:italic; font-size:14.5pt; margin-top:3mm; }
+.tables { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-top:2mm; }
+.tbl { border:0.4mm solid #dfe4ee; border-radius:2.5mm; padding:2.5mm 3mm; font-size:11.5pt; }
+.tbl b { color:var(--navy); display:block; font-size:12.5pt; margin-bottom:1mm; }
+.tbl span { display:block; color:var(--muted); }
+.join { text-align:center; font-size:12pt; margin-top:3mm; color:var(--navy); font-weight:600; }
+.flow { display:flex; flex-direction:column; gap:2.2mm; margin-top:2mm; }
+.step { display:flex; gap:3mm; align-items:stretch; }
+.step .k { flex:none; width:24mm; background:var(--blue); color:#fff; font-weight:800; border-radius:2.5mm; display:flex; align-items:center; justify-content:center; font-size:12pt; text-align:center; padding:1mm; }
+.step:nth-child(2) .k{background:#3a73a8}.step:nth-child(3) .k{background:var(--plum)}.step:nth-child(4) .k{background:var(--orange)}.step:nth-child(5) .k{background:var(--red)}
+.step .d { background:#F4F6FA; border-radius:2.5mm; padding:2mm 3mm; font-size:12pt; flex:1; }
+.step .d b { color:var(--navy); }
+.arrow { text-align:center; color:var(--muted); font-size:13pt; line-height:.6; }
+.models { display:grid; gap:3mm; }
+.model { border-radius:3mm; padding:3.5mm 4.5mm; color:#fff; }
+.model h3 { font-size:15.5pt; margin-bottom:1mm; }
+.model p { font-size:12.5pt; opacity:.97; }
+.m1{background:var(--blue)} .m2{background:var(--orange)} .m3{background:var(--plum)}
+table.res { width:100%; border-collapse:collapse; font-size:13pt; margin-top:2mm; }
+table.res th { background:var(--navy); color:#fff; padding:2mm; font-weight:600; }
+table.res td { padding:2mm; text-align:center; border-bottom:0.4mm solid #e6e9f0; }
+table.res td:first-child { text-align:left; font-weight:700; }
+table.res .best { background:#d9f2df; font-weight:800; }
+.dot { display:inline-block; width:3.5mm; height:3.5mm; border-radius:50%; margin-right:1.5mm; }
+.concl li { margin-bottom:2mm; }
+.links { display:grid; gap:2mm; font-size:12.5pt; }
+.links div { background:#F4F6FA; border-radius:2.5mm; padding:2.5mm 3.5mm; }
+.links b { color:var(--navy); }
+.todo { color:#b3261e; font-weight:700; }
+footer { position:absolute; bottom:0; width:594mm; background:var(--navy); color:#cfd6e4; font-size:11pt; padding:4mm 18mm; display:flex; justify-content:space-between; }
+</style></head>
+<body>
+<header>
+  <div class="inst">Corporación Unificada Nacional de Educación Superior – CUN · Escuela de Ingeniería · Especialización en Inteligencia Artificial</div>
+  <h1>¿Quién se va? Predicción de <span>fuga de clientes</span> en telecomunicaciones</h1>
+  <div class="sub">Modelado comparativo: Regresión Logística vs XGBoost vs Red Neuronal (MLP), con despliegue interactivo en Streamlit</div>
+  <div class="meta"><div><b>Integrante:</b> Nicolás Guerra</div><div><b>Asignatura:</b> Aprendizaje Automático</div><div><b>Docente:</b> Hamilton Rivera Flor</div><div><b>Tema 2:</b> CRM &amp; Retención</div></div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><div class="v">7.043</div><div class="l">clientes integrados de 4 fuentes CRM</div></div>
+  <div class="kpi r"><div class="v">26,5 %</div><div class="l">tasa de churn (clases desbalanceadas)</div></div>
+  <div class="kpi o"><div class="v">0,847</div><div class="l">mejor ROC-AUC en test (XGBoost)</div></div>
+  <div class="kpi p"><div class="v">+91 %</div><div class="l">más ganancia que contactar a todos (USD 52,5K vs 27,5K)</div></div>
+</section>
+
+<main>
+<!-- Columna 1 -->
+<div>
+  <div class="card">
+    <h2><span class="n">1</span>Situación problema y objetivo</h2>
+    <p>Una operadora pierde cerca de <b>1 de cada 4 clientes</b>. Retener cuesta menos que adquirir, pero ofrecer beneficios a toda la base destruye margen.</p>
+    <div class="q">¿Qué clientes tienen mayor probabilidad de abandonar el servicio y cuál modelo de ML permite priorizar mejor la gestión de retención?</div>
+    <p style="margin-top:3mm"><b>Objetivo:</b> integrar y preparar los datos CRM, entrenar y comparar 3 modelos (clásico, ensamble y red neuronal) y desplegarlos en una app que el área comercial pueda usar para simular y priorizar.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>Arquitectura de datos</h2>
+    <p>Fuente: <b>IBM Telco Customer Churn</b> (Kaggle). Reconstruimos el modelo relacional CRM y validamos la integridad referencial antes de integrar: <b>0 duplicados, 0 huérfanos</b>.</p>
+    <div class="tables">
+      <div class="tbl"><b>👤 demografia</b><span>CRM · género, adulto mayor, pareja, dependientes</span></div>
+      <div class="tbl"><b>📡 servicios</b><span>OSS · telefonía, internet, seguridad, soporte, streaming</span></div>
+      <div class="tbl"><b>💳 cuenta</b><span>BSS · antigüedad, contrato, pago, cargos</span></div>
+      <div class="tbl"><b>🚪 estado</b><span>CRM bajas · Churn (objetivo)</span></div>
+    </div>
+    <div class="join">customerID → join 1:1 validado → 7.043 × 21</div>
+    <p style="margin-top:3mm"><b>Calidad:</b> 11 clientes con <i>TotalCharges</i> vacío tenían antigüedad 0, así que se imputó 0 y no la media. <b>Ingeniería:</b> 10 variables nuevas, entre ellas n.º de servicios, fibra sin soporte, pago automático, cliente nuevo (≤ 6 m), variación de tarifa y tramo de antigüedad. Escalado estándar y <i>one-hot</i> dentro de un <b>Pipeline</b>, sin fuga de información.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>Hallazgos del EDA</h2>
+    <img src="../figuras/02_churn_categoricas.png">
+    <div class="cap">Tasa de churn por variable (línea gris = promedio 26,5 %)</div>
+    <ul style="margin-top:2.5mm">
+      <li>Contrato <b>mes a mes: 43 %</b> de fuga vs 3 % a 2 años.</li>
+      <li><b>Fibra óptica</b>, <b>cheque electrónico</b> y la ausencia de soporte o seguridad elevan el riesgo.</li>
+      <li>El riesgo se concentra en los <b>primeros meses</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">★</span>¿Qué impulsa la fuga?</h2>
+    <img src="../figuras/10_coeficientes.png">
+    <div class="cap">Coeficientes de la Regresión Logística (rojo = aumenta el riesgo)</div>
+  </div>
+</div>
+
+<!-- Columna 2 -->
+<div>
+  <div class="card">
+    <h2><span class="n">4</span>Flujo metodológico</h2>
+    <div class="flow">
+      <div class="step"><div class="k">1 · EDA</div><div class="d"><b>Integración</b> de 4 fuentes, validación de llaves y análisis exploratorio</div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="k">2 · Datos</div><div class="d"><b>Limpieza</b>, imputación, 10 features nuevas, escalado y one-hot, split 80/20 estratificado</div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="k">3 · Modelos</div><div class="d"><b>RandomizedSearchCV</b> + CV estratificada de 5 folds, optimizando ROC-AUC</div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="k">4 · Eval</div><div class="d"><b>Umbral óptimo</b> (F1 out-of-fold), ROC/PR, matriz de confusión e impacto en USD</div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="k">5 · App</div><div class="d"><b>Pipelines .joblib</b> → Streamlit: simulador, scoring por lotes y simulador de campaña</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>Modelos de Machine Learning</h2>
+    <div class="models">
+      <div class="model m1"><h3>① Regresión Logística · clásico lineal</h3><p>Combina las variables en una función sigmoide. Es interpretable: sus coeficientes muestran qué sube o baja el riesgo. Regularización L2 (C = 0,018) y <i>class_weight</i> balanceado.</p></div>
+      <div class="model m2"><h3>② XGBoost · ensamble de boosting</h3><p>600 árboles poco profundos (profundidad 3) que corrigen secuencialmente los errores del anterior. Captura interacciones no lineales, como contrato × fibra × antigüedad. Usa <i>scale_pos_weight</i> para el desbalance.</p></div>
+      <div class="model m3"><h3>③ Red Neuronal MLP · deep learning</h3><p>Perceptrón multicapa 54 → <b>128 → 64 → 32</b> → 1, con activación ReLU, salida sigmoide, optimizador Adam, regularización L2 y <i>early stopping</i>.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">6</span>Evaluación comparativa (test, n = 1.409)</h2>
+    <table class="res">
+      <tr><th>Modelo</th><th>ROC-AUC</th><th>PR-AUC</th><th>F1</th><th>Recall</th><th>Precisión</th></tr>
+      <tr><td><span class="dot" style="background:var(--blue)"></span>Reg. Logística</td><td>0,845</td><td>0,653</td><td>0,632</td><td>0,754</td><td>0,543</td></tr>
+      <tr><td><span class="dot" style="background:var(--orange)"></span>XGBoost</td><td class="best">0,847</td><td class="best">0,666</td><td class="best">0,641</td><td>0,743</td><td class="best">0,564</td></tr>
+      <tr><td><span class="dot" style="background:var(--plum)"></span>Red Neuronal</td><td>0,846</td><td>0,660</td><td>0,639</td><td class="best">0,778</td><td>0,542</td></tr>
+    </table>
+    <img src="../figuras/06_comparativa.png" style="margin-top:3mm">
+    <div class="cap">Curvas ROC, Precisión-Recall y métricas por modelo</div>
+    <img src="../figuras/07_confusion.png" style="margin-top:2mm">
+  </div>
+
+  <div class="card">
+    <h2><span class="n">★</span>Entrenamiento e importancia</h2>
+    <img src="../figuras/05_mlp_curvas.png">
+    <div class="cap">MLP: pérdida y accuracy de validación (early stopping en la época 17)</div>
+    <img src="../figuras/09_importancia.png" style="margin-top:2.5mm">
+    <div class="cap">Importancia por permutación (caída de ROC-AUC) en los 3 modelos</div>
+  </div>
+</div>
+
+<!-- Columna 3 -->
+<div>
+  <div class="card">
+    <h2><span class="n">7</span>Impacto en el negocio</h2>
+    <img src="../figuras/08_ganancia.png">
+    <div class="cap">Supuestos: oferta de USD 50, 30 % de retención efectiva y 12 meses de ingreso salvado</div>
+    <p style="margin-top:2.5mm">Ganancia neta en test: <b>MLP USD 52,5K · RL 51,2K · XGB 50,7K</b> frente a <b>27,5K</b> si se contacta a toda la base. El modelo permite gestionar <b>~38 % de los clientes</b> y detectar <b>~78 % de las fugas</b>.</p>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">8</span>App interactiva en Streamlit</h2>
+    <img src="../figuras/app_1_simulador.png">
+    <div class="cap">Simulador: probabilidad de fuga según los 3 modelos y acciones de retención</div>
+    <img src="../figuras/app_3_comparativa.png" style="margin-top:2.5mm">
+    <div class="cap">Comparativa de modelos · también incluye scoring por lotes (CSV) y simulador de campaña</div>
+  </div>
+
+  <div class="card concl">
+    <h2><span class="n">9</span>Conclusiones</h2>
+    <ul>
+      <li>Los 3 modelos quedan <b>prácticamente empatados</b> (ΔAUC &lt; 0,003, dentro de ±0,011 de la CV). En datos tabulares medianos, la complejidad no garantiza un mejor desempeño.</li>
+      <li><b>XGBoost</b> es el candidato para producción por su PR-AUC, F1 y precisión. La <b>Red Neuronal</b> logra el mejor recall y la mayor ganancia. La <b>Regresión Logística</b> es la mejor para explicar los resultados a la gerencia.</li>
+      <li>Usar el modelo para priorizar <b>casi duplica la ganancia</b> de la campaña de retención.</li>
+      <li><b>Acciones:</b> migrar clientes mes a mes a contratos anuales, onboarding en los primeros 6 meses, soporte para clientes de fibra y pago automático.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">10</span>Enlaces públicos</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-bottom:3mm">
+      <div style="text-align:center"><img src="../figuras/qr_app_streamlit.png" style="width:52mm;margin:0 auto;border:0.5mm solid #e0e4ee"><div style="font-weight:800;color:var(--navy);margin-top:1.5mm;font-size:13pt">💻 Prueba la app</div><div class="cap" style="margin-top:0">churn-telco-nicolasguerra.streamlit.app</div></div>
+      <div style="text-align:center"><img src="../figuras/qr_repo_github.png" style="width:52mm;margin:0 auto;border:0.5mm solid #e0e4ee"><div style="font-weight:800;color:var(--navy);margin-top:1.5mm;font-size:13pt">📓 Código y notebook</div><div class="cap" style="margin-top:0">github.com/nicolasguerra100/churn-telco-ml</div></div>
+    </div>
+    <div class="links">
+      <div><b>🎥 Video de sustentación:</b> <span class="todo">[enlace YouTube / Drive]</span></div>
+      <div><b>📊 Dataset:</b> kaggle.com/datasets/blastchar/telco-customer-churn</div>
+    </div>
+  </div>
+</div>
+</main>
+<footer><span>Referencia: IBM Sample Data Sets (2018). Telco Customer Churn [Conjunto de datos]. Kaggle.</span><span>Python · pandas · scikit-learn · XGBoost · Streamlit · Plotly</span></footer>
+</body></html>
