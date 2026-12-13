@@ -4,6 +4,8 @@
 
 Modelado comparativo de 3 algoritmos (Regresión Logística, XGBoost y Red Neuronal MLP) para predecir la fuga de clientes de una operadora de telecomunicaciones, con despliegue en Streamlit.
 
+**🔗 App en vivo:** https://churn-telco-nicolasguerra.streamlit.app
+
 ## Estructura
 ```
 ACA1_Churn_Telco_NicolasGuerra.ipynb   Notebook ejecutado (EDA → preprocesamiento → 3 modelos → evaluación → exportación)
